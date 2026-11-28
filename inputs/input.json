@@ -1,0 +1,89 @@
+{
+  "sites": [
+    "wash",
+    "market",
+    "hall"
+  ],
+  "cases": {
+    "disjoint": [
+      [
+        "reserve",
+        "east",
+        0,
+        3
+      ],
+      [
+        "reserve",
+        "west",
+        3,
+        5
+      ],
+      [
+        "sync",
+        "east"
+      ],
+      [
+        "sync",
+        "west"
+      ]
+    ],
+    "overlap": [
+      [
+        "reserve",
+        "east",
+        0,
+        5
+      ],
+      [
+        "reserve",
+        "west",
+        4,
+        8
+      ],
+      [
+        "receive",
+        "east"
+      ],
+      [
+        "sync",
+        "west"
+      ],
+      [
+        "sync",
+        "east"
+      ],
+      [
+        "revoke",
+        "east"
+      ],
+      [
+        "sync",
+        "east"
+      ]
+    ]
+  },
+  "mixedReturn": [
+    {
+      "batch": "north",
+      "span": [
+        0,
+        2
+      ]
+    },
+    {
+      "batch": "south",
+      "span": [
+        1,
+        3
+      ]
+    }
+  ],
+  "eventsContract": {
+    "stationToSite": {
+      "east": "wash",
+      "west": "market"
+    },
+    "receiver": "hall",
+    "approvedBatch": "north"
+  }
+}

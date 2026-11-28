@@ -1,0 +1,19 @@
+batch north: 8 deposit 6
+batch south: 5 deposit 9
+alias spare = north
+rule dispatch(n) {
+ take n from north into outbound
+ clean outbound
+ hold outbound for handover
+}
+rule intake {
+ merge checked = outbound + south
+ take 4 from checked into return_now
+ refund return_now
+}
+rule exclusive(flag) {
+ if flag { take 6 from north into first } else { take 5 from spare into second }
+}
+rule unsafe {
+ parallel { take 6 from north into first } { take 5 from spare into second }
+}
